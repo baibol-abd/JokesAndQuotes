@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шутки и цитаты</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="container">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" stroke="#1a1a1a"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            шутки и цитаты
+        </div>
+        <nav>
+            <a href="#jokes">Шутки</a>
+            <a href="#quotes">Цитаты</a>
+            <a href="#mood">Настроение</a>
+        </nav>
+        <div class="header-right">
+            <div class="header-note">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                Твоя порция позитива
+            </div>
+            <button class="theme-btn" id="themeToggle" onclick="cycleTheme()">
+                <svg viewBox="0 0 24 24" id="themeIcon"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                <span id="themeText">Тема</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero container">
+            <div class="badge">НЕМНОГО ПОЗИТИВА КАЖДЫЙ ДЕНЬ</div>
+            <h1>Шутки, которые<br>спасают день</h1>
+            <p>Поднимаем настроение одной шуткой за раз</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="fetchJoke()">
+                    <svg viewBox="0 0 24 24"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3zM6 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3z"/></svg>
+                    Случайная шутка
+                </button>
+                <button class="btn btn-outline" onclick="fetchRandomQuoteToHero()">
+                    <svg viewBox="0 0 24 24"><path d="M10 11h-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2z"/><path d="M20 11h-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2z"/></svg>
+                    Случайная цитата
+                </button>
+            </div>
+            <div class="hero-note" id="heroNote">Хороший день начинается с улыбки</div>
+        </section>
+
+        <section class="container" id="jokes">
+            <div class="section-header">
+                <h2 class="section-title">Шутка дня</h2>
+                <span class="section-label">01 / ЕЖЕДНЕВНАЯ ПОРЦИЯ</span>
+            </div>
+            <div class="joke-card">
+                <span class="joke-label">МИНУТКА ЮМОРА</span>
+                <button class="copy-btn" onclick="copyText('jokeText')" title="Скопировать">
+                    <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <div class="joke-text" id="jokeText">Мой план на сегодня — не строить планов.<br>Пока всё по плану.</div>
+                <div class="joke-footer">
+                    <button class="btn-small" onclick="fetchJoke()">
+                        <svg viewBox="0 0 24 24"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+                        Ещё шутка
+                    </button>
+                    <span class="joke-note">Серьёзно относиться необязательно</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="quotes">
+            <div class="section-header">
+                <h2 class="section-title">Цитаты, которые вдохновляют</h2>
+                <span class="section-label">02 / СЛОВА СО СМЫСЛОМ</span>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterQuotes('all', this)">Все</button>
+                <button class="filter-btn" onclick="filterQuotes('motivation', this)">Мотивация</button>
+                <button class="filter-btn" onclick="filterQuotes('humor', this)">Юмор</button>
+                <button class="filter-btn" onclick="filterQuotes('life', this)">Жизнь</button>
+            </div>
+
+            <div class="quotes-grid" id="quotesGrid"></div>
+        </section>
+
+        <section class="mood-section" id="mood">
+            <div class="container mood-container">
+                <div class="mood-left">
+                    <span class="section-label">03 / НА ТВОЕЙ ВОЛНЕ</span>
+                    <h2>Выбери настроение</h2>
+                    <p>Найдём слова именно для тебя.</p>
+                    <div class="mood-buttons">
+                        <button class="mood-btn active" onclick="setMood('happy', this)">
+                            <span>😄</span>
+                            <small>Весело</small>
+                        </button>
+                        <button class="mood-btn" onclick="setMood('neutral', this)">
+                            <span>😐</span>
+                            <small>Нормально</small>
+                        </button>
+                        <button class="mood-btn" onclick="setMood('sad', this)">
+                            <span>😔</span>
+                            <small>Грустно</small>
+                        </button>
+                    </div>
+                </div>
+                <div class="mood-result">
+                    <span class="mood-result-label" id="moodResultLabel">ДЛЯ ТВОЕГО «ВЕСЕЛО»</span>
+                    <div class="mood-result-text" id="moodResultText">Счастье — это когда будильник зазвонил, а тебе никуда не надо.</div>
+                    <button class="btn-share" onclick="shareMood()">
+                        <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                        Поделиться
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <div class="footer-text">© 2025 Шутки и цитаты</div>
+        <div class="socials">
+            <a href="#"><svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+            <a href="#"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
