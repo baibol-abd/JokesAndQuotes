@@ -4,7 +4,7 @@
 
 ## 🔗 Полезные ссылки
 - 🌐 **Ссылка на сам сайт:** [Нажми чтобы перейти](https://baibolskiy-jokes-andquotes.vercel.app)
-- 📊 **Презентация (Google Диск):** [Нажми чтобы перейти](#)
+- 📊 **Презентация (Google Диск):** [Нажми чтобы перейти](https://docs.google.com/presentation/d/1ysK5W4JZItSZXP-IkMiIShLQaDKyCGweADejbcmAie0/edit?usp=sharing)
 - 🎨 **Макет в Figma:** [Нажми чтобы перейти](https://www.figma.com/design/z9uQUeraPE2X2hNy3bO7Pu/Quotes-and-Jokes?t=mJkbqAKfFAPzwMnJ-1)
 
 ## ✨ Основные функции
