@@ -5,7 +5,7 @@
 ## 🔗 Полезные ссылки
 - 🌐 **Ссылка на сам сайт:** [Нажми чтобы перейти](https://baibolskiy-jokes-andquotes.vercel.app)
 - 📊 **Презентация (Google Диск):** [Нажми чтобы перейти](#)
-- 🎨 **Макет в Figma:** [Нажми чтобы перейти](https://www.figma.com/design/eEgjrcQkQcQgsPQY0orNDE/Quotes-and-Jokes--Copy-?node-id=0-1&t=cvMBH1wPAZsSVz5Z-1)
+- 🎨 **Макет в Figma:** [Нажми чтобы перейти](https://www.figma.com/design/z9uQUeraPE2X2hNy3bO7Pu/Quotes-and-Jokes?t=mJkbqAKfFAPzwMnJ-1)
 
 ## ✨ Основные функции
 - **3 цветовые темы:** Светлая, Темная и Яркая (Neon) с переключением в один клик.
